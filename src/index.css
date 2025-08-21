@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --cream: #f9f6f2;
+  --card: #fffdfa;
+  --beige: #fcf8f2;
+  --gold: #b49247;
+  --gold-dark: #91662f;
+  --gold-border: #ebd6ac;
+  --text-brown: #28231e;
+  --accent-light: #a08563;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-brown);
+  }
+}
+
+@layer components {
+  .navbar {
+    @apply fixed top-0 left-0 right-0 z-50 flex justify-center items-center px-6 py-4 border-b border-gold-border shadow-sm bg-beige;
+  }
+
+  .nav-link {
+    @apply px-6 py-2 mx-2 rounded-full font-medium transition-all duration-200 text-gold-dark hover:bg-gold-border hover:text-amber-900;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-link.active {
+    @apply bg-gold-border text-amber-900;
+  }
+
+  .main-header {
+    @apply text-4xl md:text-5xl font-bold text-center pt-24 pb-4 text-gold-dark;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 10px rgba(251, 240, 212, 0.25);
+  }
+
+  .tagline {
+    @apply text-center text-accent-light text-lg mb-12 font-medium;
+  }
+
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 py-8;
+  }
+
+  .section-header {
+    @apply flex flex-col md:flex-row md:items-center md:justify-between mb-8;
+  }
+
+  .section-header h2 {
+    @apply text-2xl font-semibold text-gold-dark mb-4 md:mb-0;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .map-link {
+    @apply inline-flex items-center px-6 py-3 bg-gold-dark text-white rounded-full hover:bg-gold transition-colors font-medium;
+  }
+
+  .preview-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  .country-books {
+    @apply bg-card rounded-2xl p-6 border border-gold-border shadow-sm hover:shadow-md transition-shadow;
+  }
+
+  .country-books h3 {
+    @apply text-xl font-semibold text-gold-dark mb-4;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .country-books ul {
+    @apply space-y-3 mb-6;
+  }
+
+  .country-books li {
+    @apply text-sm leading-relaxed;
+  }
+
+  .book-link {
+    @apply flex items-start text-text-brown hover:text-gold-dark transition-colors;
+  }
+
+  .view-all-link {
+    @apply text-gold-dark hover:text-gold font-medium text-sm transition-colors;
+  }
+
+  .authors-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+  }
+
+  .author-card {
+    @apply bg-card rounded-2xl p-6 border border-gold-border shadow-sm hover:shadow-md transition-shadow;
+  }
+
+  .author-card h3 {
+    @apply text-lg font-semibold text-gold-dark mb-2 flex items-center justify-between;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-medium text-white;
+  }
+
+  .badge-new {
+    @apply bg-emerald-500;
+  }
+
+  .badge-popular {
+    @apply bg-gold;
+  }
+
+  .author-card ul {
+    @apply space-y-2 text-sm text-accent-light;
+  }
+
+  .search-container {
+    @apply mb-8 flex justify-center;
+  }
+
+  .search-input-wrapper {
+    @apply relative max-w-md w-full;
+  }
+
+  .search-input {
+    @apply w-full pl-12 pr-4 py-3 bg-card border border-gold-border rounded-full text-text-brown placeholder-accent-light focus:outline-none focus:ring-2 focus:ring-gold-dark focus:border-transparent;
+  }
+
+  .search-input-wrapper svg {
+    @apply absolute left-4 top-1/2 transform -translate-y-1/2;
+  }
+
+  .map-container {
+    @apply bg-card rounded-2xl p-8 border border-gold-border shadow-sm;
+  }
+
+  .countries-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+  }
+
+  .country-button {
+    @apply flex items-center justify-between p-4 bg-beige border border-gold-border rounded-xl hover:bg-gold-border hover:border-gold transition-all text-left w-full;
+  }
+
+  .country-button.selected {
+    @apply bg-gold text-white border-gold-dark;
+  }
+
+  .book-count {
+    @apply text-xs text-accent-light;
+  }
+
+  .country-button.selected .book-count {
+    @apply text-amber-100;
+  }
+
+  .books-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+  }
+
+  .book-card {
+    @apply bg-card rounded-2xl overflow-hidden border border-gold-border shadow-sm hover:shadow-lg transition-all duration-200 hover:-translate-y-1;
+  }
+
+  .book-rank {
+    @apply absolute top-3 left-3 bg-gold-dark text-white text-sm font-bold px-3 py-1 rounded-full z-10;
+  }
+
+  .book-cover {
+    @apply relative h-64 bg-gradient-to-br from-gold-border to-beige overflow-hidden;
+  }
+
+  .book-info {
+    @apply p-6;
+  }
+
+  .book-title {
+    @apply text-lg font-semibold text-text-brown mb-2;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .book-author {
+    @apply text-accent-light mb-3;
+  }
+
+  .book-rating {
+    @apply flex items-center;
+  }
+
+  .pagination {
+    @apply flex justify-center items-center space-x-2 mt-12;
+  }
+
+  .pagination-button {
+    @apply px-4 py-2 border border-gold-border rounded-lg hover:bg-gold-border transition-colors;
+  }
+
+  .pagination-button.active {
+    @apply bg-gold-dark text-white border-gold-dark;
+  }
+
+  .book-detail-container {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-12 items-start;
+  }
+
+  .book-detail-cover {
+    @apply w-full max-w-md mx-auto lg:max-w-full h-96 lg:h-auto bg-gradient-to-br from-gold-border to-beige rounded-lg overflow-hidden;
+  }
+
+  .book-detail-info {
+    @apply space-y-6;
+  }
+
+  .book-detail-title {
+    @apply text-3xl lg:text-4xl font-bold text-gold-dark;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .book-detail-author {
+    @apply text-xl text-accent-light font-medium;
+  }
+
+  .book-meta {
+    @apply flex flex-wrap gap-6 py-4 border-y border-gold-border;
+  }
+
+  .meta-item {
+    @apply flex items-center space-x-2 text-accent-light;
+  }
+
+  .book-description {
+    @apply space-y-3;
+  }
+
+  .book-description h3 {
+    @apply text-xl font-semibold text-gold-dark;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .book-description p {
+    @apply text-text-brown leading-relaxed text-lg;
+  }
+
+  .book-genres {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .genre-tag {
+    @apply px-3 py-1 bg-beige border border-gold-border rounded-full text-sm text-accent-light;
+  }
+
+  .login-container {
+    @apply bg-card rounded-2xl p-8 max-w-md w-full border border-gold-border shadow-lg;
+  }
+
+  .login-title {
+    @apply text-3xl font-bold text-center text-gold-dark mb-8;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+  }
+
+  .login-label {
+    @apply block text-sm font-medium text-accent-light mb-2;
+  }
+
+  .login-input {
+    @apply w-full px-4 py-3 bg-beige border border-gold-border rounded-lg focus:outline-none focus:ring-2 focus:ring-gold-dark focus:border-transparent mb-4;
+  }
+
+  .login-button {
+    @apply w-full bg-gold-dark text-white py-3 rounded-lg font-medium hover:bg-gold transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .login-err {
+    @apply text-red-500 text-sm mb-4 text-center min-h-[1.25rem];
+  }
+
+  .signup-link {
+    @apply text-center text-sm text-accent-light mt-6;
+  }
+
+  .logout-btn {
+    @apply fixed top-4 right-6 z-50 flex items-center px-4 py-2 bg-card border border-gold-border rounded-lg text-gold-dark hover:bg-beige transition-colors;
+  }
+}
